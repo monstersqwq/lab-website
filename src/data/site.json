@@ -1,11 +1,12 @@
 {
-  "name": "Fieldform",
+  "name": "PILLAR Group",
+  "logo": "pillar-group.png",
   "descriptor": "Research Group",
   "example": true,
   "headline": "Understanding",
   "emphasis": "intelligence.",
   "description": "An example research group exploring how learning systems represent information, form concepts, and make decisions.",
-  "about": "Fieldform is a demonstration of an open research group website. The example programme brings together questions about representation, learning dynamics, and evaluation. Projects, people, and publication records are editorial placeholders.",
+  "about": "This preview of the PILLAR Group website explores representation, learning dynamics, and evaluation through sample content. The projects, profiles, and publications shown here are examples.",
   "contactEmail": "",
   "nav": [
     [

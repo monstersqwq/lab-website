@@ -1,6 +1,6 @@
-# Fieldform 研究组网站
+# PILLAR Group 研究组网站
 
-使用 Astro、TypeScript、Markdown / MDX 和 GitHub Pages 的静态研究组网站。默认使用英文，导航栏中的“中文”可打开同一页面的简体中文版。Fieldform 是便于预览的示例名称。现有项目、文章、成员和论文记录都标有 Example。四张几何插画为本项目生成，描绘数学形状。成员照片与联系地址留待研究组补充。
+使用 Astro、TypeScript、Markdown / MDX 和 GitHub Pages 的静态研究组网站。默认使用英文，导航栏中的“中文”可打开同一页面的简体中文版。现有项目、文章、成员和论文记录都标有示例。四张几何插画为本项目生成，描绘数学形状。成员照片与联系地址留待研究组补充。网站标志取自 [PILLAR Group 的 GitHub 组织头像](https://github.com/PKU-PILLAR-Group)。
 
 ## 维护双语内容
 

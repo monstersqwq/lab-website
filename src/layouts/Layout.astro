@@ -21,7 +21,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 {hasTranslation && <link rel="alternate" hreflang={langTag[other]} href={new URL(alternate, canonical)}/>}
 <meta property="og:title" content={label}/><meta property="og:description" content={description}/><meta property="og:type" content={article ? 'article' : 'website'}/><meta property="og:url" content={canonical}/>
 {image && <meta property="og:image" content={new URL(image, canonical)}/>}
-<link rel="icon" type="image/svg+xml" href={assetHref('favicon.svg')}/><meta name="theme-color" content="#faf9f6"/>
+<link rel="icon" type="image/png" href={assetHref(site.logo)}/><meta name="theme-color" content="#faf9f6"/>
 </head><body id="top"><a class="skip" href="#main">{t('Skip to content', '跳至正文')}</a>
 <header class="header"><div class="wrap navrow"><Brand/><nav aria-label={t('Main navigation','主导航')} class="desktop-nav">
 {site.nav.map(([name,path]) => <a href={href(path)} aria-current={active(path) ? 'location' : undefined}>{name}</a>)}</nav>
