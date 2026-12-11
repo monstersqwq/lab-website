@@ -1,0 +1,14 @@
+---
+import Layout from './Layout.astro';
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { locale } from '../lib/locale';
+const {href,t} = locale(Astro.url);
+interface Props { title:string; summary?:string; section:string; path:string; meta:string; example?:boolean; cover?:ImageMetadata; alt?:string; article?:boolean }
+const {title,summary,section,path,meta,example,cover,alt,article} = Astro.props;
+---
+<Layout {title} description={summary} image={cover?.src} {article}><div class="wrap reading">
+<a class="text-link back" href={href(path)}>{t('All ' + section.toLowerCase(), '全部' + section)}</a>
+<header class="reading-head"><div class="eyebrow kicker"><i></i>{meta}{example && t(' / Example',' / 示例')}</div><h1>{title}</h1>{summary && <p>{summary}</p>}<slot name="metadata"/></header>
+{cover && <Image class="reading-cover" src={cover} alt={alt ?? ''} widths={[440,800,1280]} sizes="(max-width: 850px) 92vw, 840px" width={1000}/>}
+<div class="prose"><slot/></div><slot name="after"/></div></Layout>

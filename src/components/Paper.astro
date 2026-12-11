@@ -1,0 +1,8 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { locale, slugOf, languageOf, assetHref } from '../lib/locale';
+const {t,statusLabel} = locale(Astro.url);
+interface Props { paper: CollectionEntry<'publications'>; }
+const { paper } = Astro.props;
+---
+<article class="paper"><div class="paper-year">{paper.data.year}</div><div><div class="eyebrow">{statusLabel(paper.data.status)}{paper.data.example && t(' / Example',' / 示例')}</div><h3><a href={assetHref((languageOf(paper.id) === 'zh' ? 'zh/' : '') + 'publications/' + slugOf(paper.id) + '/')}>{paper.data.title}</a></h3><p>{paper.data.authors.join(', ')} · {paper.data.venue}</p></div></article>

@@ -1,0 +1,11 @@
+---
+import { locale } from '../../lib/locale';
+import { render } from 'astro:content';
+import Reading from '../../layouts/Reading.astro';
+const { t, statusLabel } = locale(Astro.url);
+interface Props { entry: import('astro:content').CollectionEntry<'publications'>; }
+const {entry} = Astro.props, d = entry.data;
+const {Content} = await render(entry);
+---
+<Reading title={d.title} summary={d.summary} section={t('Publications', '论文')} path="publications/" meta={statusLabel(d.status)} example={d.example}><p class="byline" slot="metadata">{d.authors.join(', ')} · {d.venue} · {d.year}</p><Content/>
+{d.links.length>0 && <div class="resource-links">{d.links.map(l=><a href={l.url}>{l.label}</a>)}</div>}</Reading>

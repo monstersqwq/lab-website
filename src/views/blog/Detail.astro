@@ -1,0 +1,18 @@
+---
+import { locale } from '../../lib/locale';
+import { posts } from '../../lib/site';
+import { render } from 'astro:content';
+import Reading from '../../layouts/Reading.astro';
+import Card from '../../components/Card.astro';
+import 'katex/dist/katex.min.css';
+const { t, language, dateLabel } = locale(Astro.url);
+interface Props { entry: import('astro:content').CollectionEntry<'blog'>; }
+const {entry} = Astro.props, d = entry.data;
+const {Content} = await render(entry);
+const score = (other: typeof entry) => Number(other.data.category === d.category) + other.data.tags.filter(t=>d.tags.includes(t)).length;
+const related = (await posts(language)).filter(p=>p.id!==entry.id).sort((a,b)=>score(b)-score(a)).slice(0,2);
+---
+<Reading title={d.title} summary={d.summary} section={t('Posts', '文章')} path="blog/" meta={d.category} example={d.example} cover={d.cover} alt={d.alt} article>
+<div class="byline" slot="metadata"><time datetime={d.date.toISOString()}>{dateLabel(d.date)}</time> · {d.authors.join(', ')}<div class="tags">{d.tags.map(t=><span>{t}</span>)}</div></div>
+<Content/>{(d.paperUrl || d.codeUrl) && <div class="resource-links">{d.paperUrl && <a href={d.paperUrl}>{t('Related paper', '相关论文')}</a>}{d.codeUrl && <a href={d.codeUrl}>{t('Code repository', '代码仓库')}</a>}</div>}
+{related.length > 0 && <section class="section" slot="after"><h2>{t('Related articles', '相关文章')}</h2><div class="cards two">{related.map(entry=><Card {entry}/>)}</div></section>}</Reading>

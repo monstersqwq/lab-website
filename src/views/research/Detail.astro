@@ -1,0 +1,13 @@
+---
+import { locale } from '../../lib/locale';
+import { getEntry,render } from 'astro:content';
+import Reading from '../../layouts/Reading.astro';
+import Paper from '../../components/Paper.astro';
+const { t } = locale(Astro.url);
+interface Props { entry: import('astro:content').CollectionEntry<'projects'>; }
+const {entry} = Astro.props, d = entry.data;
+const {Content} = await render(entry);
+const related = await Promise.all(d.publications.map(ref=>getEntry(ref)));
+---
+<Reading title={d.title} summary={d.summary} section={t('Research', '研究')} path="research/" meta={d.theme} example={d.example} cover={d.cover} alt={d.alt}><Content/>
+{related.length > 0 && <section class="section" slot="after"><h2>{t('Related publications', '相关论文')}</h2>{related.map(paper=>paper && <Paper {paper}/>)}</section>}</Reading>

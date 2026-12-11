@@ -1,0 +1,38 @@
+---
+import Brand from '../components/Brand.astro';
+import { locale, assetHref, langTag } from '../lib/locale';
+import '@fontsource-variable/dm-sans/wght.css';
+import '@fontsource/instrument-serif/latin-400.css';
+import '@fontsource/instrument-serif/latin-400-italic.css';
+import '../styles/global.css';
+interface Props { title?: string; description?: string; image?: string; article?: boolean; }
+const { site, href, t, language, other, alternate } = locale(Astro.url);
+const { hasTranslation } = Astro.locals;
+const otherName = t('中文', 'English');
+const { title, description = site.description, image, article } = Astro.props;
+const label = title ? title + ' | ' + site.name : site.name + ' — ' + site.descriptor;
+const active = (path: string) => Astro.url.pathname.startsWith(href(path));
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html><html lang={langTag[language]}><head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>{label}</title><meta name="description" content={description}/><link rel="canonical" href={canonical}/>
+<link rel="alternate" hreflang={langTag[language]} href={canonical}/>
+{hasTranslation && <link rel="alternate" hreflang={langTag[other]} href={new URL(alternate, canonical)}/>}
+<meta property="og:title" content={label}/><meta property="og:description" content={description}/><meta property="og:type" content={article ? 'article' : 'website'}/><meta property="og:url" content={canonical}/>
+{image && <meta property="og:image" content={new URL(image, canonical)}/>}
+<link rel="icon" type="image/svg+xml" href={assetHref('favicon.svg')}/><meta name="theme-color" content="#faf9f6"/>
+</head><body id="top"><a class="skip" href="#main">{t('Skip to content', '跳至正文')}</a>
+<header class="header"><div class="wrap navrow"><Brand/><nav aria-label={t('Main navigation','主导航')} class="desktop-nav">
+{site.nav.map(([name,path]) => <a href={href(path)} aria-current={active(path) ? 'location' : undefined}>{name}</a>)}</nav>
+<div class="nav-actions">
+{hasTranslation ? <a class="language-switch" href={alternate} hreflang={langTag[other]} lang={langTag[other]} aria-label={t('切换到中文', 'Switch to English')}>{otherName}</a> : <span class="language-switch unavailable">{t('English only', '仅中文版')}</span>}
+<details class="mobile-nav"><summary>{t('Menu', '菜单')} <span aria-hidden="true">☰</span></summary><nav aria-label={t('Mobile navigation','移动导航')}>{site.nav.map(([name,path]) => <a href={href(path)} aria-current={active(path) ? 'location' : undefined}>{name}</a>)}</nav></details></div>
+</div></header>
+<main id="main"><slot/></main>
+<footer><div class="wrap"><div class="footer-grid"><div><Brand/><p>{site.descriptor}</p></div>
+<div><h2>{t('Explore','浏览')}</h2>{site.nav.slice(0,3).map(([name,path]) => <a href={href(path)}>{name}</a>)}</div>
+<div><h2>{t('Group','研究组')}</h2>{site.nav.slice(3).map(([name,path]) => <a href={href(path)}>{name}</a>)}<a href={href('about/#contact')}>{t('Contact','联系方式')}</a></div>
+<div><h2>{t('Resources','资源')}</h2>{site.resources.map(r => <a href={r.url}>{r.label}</a>)}</div></div>
+<div class="footer-bottom"><span>{site.name} {site.example && t('· Demonstration site', '· 演示网站')}</span><a href="#top">{t('Back to top','回到顶部')}</a></div></div></footer>
+</body></html>

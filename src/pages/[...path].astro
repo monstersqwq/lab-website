@@ -1,0 +1,52 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { getCollection } from 'astro:content';
+import { languageOf, slugOf } from '../lib/locale';
+import Home from '../views/Home.astro';
+import About from '../views/About.astro';
+import Research from '../views/research/Index.astro';
+import Publications from '../views/publications/Index.astro';
+import Blog from '../views/blog/Index.astro';
+import People from '../views/people/Index.astro';
+import Project from '../views/research/Detail.astro';
+import Publication from '../views/publications/Detail.astro';
+import Post from '../views/blog/Detail.astro';
+import Person from '../views/people/Detail.astro';
+
+const sections = { home: Home, about: About, research: Research, publications: Publications, blog: Blog, people: People };
+interface Props {
+  section?: keyof typeof sections;
+  entry?: CollectionEntry<'blog' | 'projects' | 'publications' | 'people'>;
+  hasTranslation: boolean;
+}
+export async function getStaticPaths() {
+  const paths: {params: {path: string | undefined}; props: Props}[] = [];
+  const sectionNames = ['home','about','research','publications','blog','people'] as const;
+  for (const prefix of ['', 'zh']) {
+    for (const section of sectionNames) {
+      const path = [prefix, section === 'home' ? '' : section].filter(Boolean).join('/');
+      paths.push({params: {path: path || undefined}, props: {section, hasTranslation: true}});
+    }
+  }
+  for (const collection of ['blog','projects','publications','people'] as const) {
+    const entries = await getCollection(collection);
+    const ids = new Set(entries.map(entry => entry.id));
+    const section = collection === 'projects' ? 'research' : collection;
+    for (const entry of entries) {
+      const zh = languageOf(entry.id) === 'zh';
+      const slug = slugOf(entry.id);
+      const path = (zh ? 'zh/' : '') + section + '/' + slug;
+      paths.push({params: {path}, props: {entry, hasTranslation: ids.has(zh ? slug : 'zh/' + slug)}});
+    }
+  }
+  return paths;
+}
+const {section, entry, hasTranslation} = Astro.props;
+Astro.locals.hasTranslation = hasTranslation;
+const Index = section && sections[section];
+---
+{Index && <Index/>}
+{entry?.collection === 'blog' && <Post {entry}/>}
+{entry?.collection === 'projects' && <Project {entry}/>}
+{entry?.collection === 'people' && <Person {entry}/>}
+{entry?.collection === 'publications' && <Publication {entry}/>}

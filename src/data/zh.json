@@ -1,0 +1,31 @@
+{
+  "descriptor": "研究组",
+  "headline": "理解智能",
+  "emphasis": "如何涌现",
+  "description": "这是一个示例研究组。我们关注学习系统如何表征信息、形成概念并作出决策。",
+  "about": "Fieldform 是一个开放式研究组网站的示例。这里的研究计划围绕表征、学习动态与模型评估展开，项目、成员与论文记录均为演示内容。",
+  "themes": [
+    {
+      "name": "可解释性",
+      "description": "学习到的表征编码了哪些信息？我们可以怎样观察它们？"
+    },
+    {
+      "name": "学习动态",
+      "description": "随着系统不断学习，内部表征会发生怎样的变化？"
+    },
+    {
+      "name": "模型评估",
+      "description": "怎样设计既有解释力、又可复现的测量方法？"
+    }
+  ],
+  "navLabels": {
+    "research/": "研究",
+    "publications/": "论文",
+    "blog/": "博客",
+    "people/": "成员",
+    "about/": "关于"
+  },
+  "resourceLabels": {
+    "Papers with Code archive": "Papers with Code 资料库"
+  }
+}

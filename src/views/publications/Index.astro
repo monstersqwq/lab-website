@@ -1,0 +1,9 @@
+---
+import { locale } from '../../lib/locale';
+import { papers } from '../../lib/site';
+import Layout from '../../layouts/Layout.astro';
+import Intro from '../../components/Intro.astro';
+import Paper from '../../components/Paper.astro';
+const { t, language } = locale(Astro.url);
+---
+<Layout title={t('Publications', '论文')}><div class="wrap"><Intro title={t('Publications', '论文')} summary={t('Papers and preprints, with their associated code and materials.', '浏览论文与预印本，以及相关代码和补充材料。')}/><div class="section paper-list">{(await papers(language)).map(paper=><Paper {paper}/>)}</div></div></Layout>

@@ -1,0 +1,60 @@
+{
+  "name": "Fieldform",
+  "descriptor": "Research Group",
+  "example": true,
+  "headline": "Understanding",
+  "emphasis": "intelligence.",
+  "description": "An example research group exploring how learning systems represent information, form concepts, and make decisions.",
+  "about": "Fieldform is a demonstration of an open research group website. The example programme brings together questions about representation, learning dynamics, and evaluation. Projects, people, and publication records are editorial placeholders.",
+  "contactEmail": "",
+  "nav": [
+    [
+      "Research",
+      "research/"
+    ],
+    [
+      "Publications",
+      "publications/"
+    ],
+    [
+      "Blog",
+      "blog/"
+    ],
+    [
+      "People",
+      "people/"
+    ],
+    [
+      "About",
+      "about/"
+    ]
+  ],
+  "themes": [
+    {
+      "name": "Interpretability",
+      "description": "What do learned representations encode, and how can we inspect them?"
+    },
+    {
+      "name": "Learning dynamics",
+      "description": "How do representations change as a system learns?"
+    },
+    {
+      "name": "Evaluation",
+      "description": "What makes a measurement informative and reproducible?"
+    }
+  ],
+  "resources": [
+    {
+      "label": "arXiv",
+      "url": "https://arxiv.org/"
+    },
+    {
+      "label": "OpenReview",
+      "url": "https://openreview.net/"
+    },
+    {
+      "label": "Papers with Code archive",
+      "url": "https://github.com/paperswithcode/paperswithcode-data"
+    }
+  ]
+}

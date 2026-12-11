@@ -1,0 +1,11 @@
+---
+import { locale, languageOf, slugOf } from '../../lib/locale';
+import Layout from '../../layouts/Layout.astro';
+import Intro from '../../components/Intro.astro';
+import ProfilePhoto from '../../components/ProfilePhoto.astro';
+import { getCollection } from 'astro:content';
+const { href, t, language, roleLabel } = locale(Astro.url);
+const members = (await getCollection('people', entry => languageOf(entry.id) === language)).sort((a,b)=>a.data.name.localeCompare(b.data.name));
+---
+<Layout title={t('People', '成员')}><div class="wrap"><Intro title={t('People', '成员')} summary={t('Faculty, students, and alumni of the research group.', '认识研究组的教师、在读学生与往届成员。')}/>
+{(['Faculty','Students','Alumni'] as const).map(role=><section class="section"><h2>{roleLabel(role)}</h2><div class="people-list">{members.filter(m=>m.data.role===role).map(person=><a class="person-row" href={href('people/'+slugOf(person.id)+'/')}><ProfilePhoto {person}/><div><div class="eyebrow">{person.data.example ? t('Example profile','示例档案') : roleLabel(role)}</div><h3>{person.data.name}</h3><p>{person.data.interests.join(' · ')}</p></div></a>)}</div></section>)}</div></Layout>

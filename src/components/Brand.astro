@@ -1,0 +1,10 @@
+---
+import { locale } from '../lib/locale';
+const {site,href,t} = locale(Astro.url);
+---
+<a class="brand" href={href()} aria-label={site.name + t(' home',' 首页')}>
+  <svg width="34" height="34" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+    {Array.from({length:8}, (_,i) => <ellipse cx="32" cy="32" rx="29" ry="10" stroke="currentColor" stroke-width="2.3" transform={'rotate(' + i * 22.5 + ' 32 32)'} />)}
+  </svg>
+  <span>{site.name}</span>
+</a>

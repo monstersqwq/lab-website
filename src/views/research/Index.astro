@@ -1,0 +1,12 @@
+---
+import { locale } from '../../lib/locale';
+import { projects } from '../../lib/site';
+import Layout from '../../layouts/Layout.astro';
+import Intro from '../../components/Intro.astro';
+import Card from '../../components/Card.astro';
+const { site, t, language } = locale(Astro.url);
+const entries = await projects(language);
+---
+<Layout title={t('Research', '研究')}><div class="wrap"><Intro title={t('Research', '研究')} summary={t('Questions and projects across the study of learning systems.', '围绕学习系统，我们关注以下问题与项目。')}/>
+<section class="section"><h2>{t('Research themes', '研究方向')}</h2><div class="themes">{site.themes.map(t=><div><h3>{t.name}</h3><p>{t.description}</p></div>)}</div></section>
+<section class="section"><h2>{t('Projects', '研究项目')}</h2><div class="cards">{entries.map(entry=><Card {entry}/>)}</div></section></div></Layout>

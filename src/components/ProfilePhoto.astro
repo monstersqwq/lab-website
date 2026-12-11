@@ -1,0 +1,9 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { locale } from '../lib/locale';
+import { Image } from 'astro:assets';
+const {t} = locale(Astro.url);
+interface Props { person: CollectionEntry<'people'> }
+const { person } = Astro.props;
+---
+<div class="portrait">{person.data.photo ? <Image src={person.data.photo} alt={person.data.alt ?? person.data.name} width={440} format="webp"/> : <div class="photo-placeholder"><span aria-hidden="true">◯</span>{t('Photo forthcoming', '照片待补充')}</div>}</div>

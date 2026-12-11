@@ -1,0 +1,22 @@
+---
+import { locale } from '../lib/locale';
+import { projects, posts, papers } from '../lib/site';
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import SectionTitle from '../components/SectionTitle.astro';
+import Card from '../components/Card.astro';
+import Paper from '../components/Paper.astro';
+import field from '../assets/field.webp';
+const { site, href, t, language } = locale(Astro.url);
+const [work,notes,publications] = await Promise.all([projects(language), posts(language), papers(language)]);
+---
+<Layout image={field.src}><div class="wrap">
+<section class="hero"><div class="hero-copy">
+<div class="eyebrow kicker"><i></i>{site.descriptor}</div>
+<h1>{site.headline}<br/><em>{site.emphasis}</em></h1><p>{site.description}</p>
+<a class="button" href={href('research/')}>{t('Explore research', '探索研究')}</a></div>
+<figure class="hero-art"><Image src={field} alt={t('A three-dimensional violet trefoil drawn from a continuous mesh of fine lines.', '由细密网格勾勒的紫色立体三叶结。')} widths={[480,768,1080,1280]} sizes="(max-width: 760px) 94vw, 51vw" width={1080} loading="eager" fetchpriority="high"/><figcaption>{t('Geometric study', '几何习作')} <span>{t('Trefoil surface', '三叶结曲面')}</span></figcaption></figure></section>
+<section class="section"><SectionTitle title={t('Featured research', '精选研究')} url={href('research/')} link={t('All research', '全部研究')}/><div class="cards">{work.filter(p=>p.data.featured).map(entry=><Card {entry}/>)}</div></section>
+<section class="section"><SectionTitle title={t('Latest from the blog', '近期文章')} url={href('blog/')} link={t('All posts', '全部文章')}/><div class="cards">{notes.slice(0,3).map(entry=><Card {entry}/>)}</div></section>
+<section class="section"><SectionTitle title={t('Selected publications', '精选论文')} url={href('publications/')} link={t('All publications', '全部论文')}/>{publications.filter(p=>p.data.selected).map(paper=><Paper {paper}/>)}</section>
+</div></Layout>

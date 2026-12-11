@@ -1,0 +1,12 @@
+---
+import { locale } from '../../lib/locale';
+import { render } from 'astro:content';
+import Reading from '../../layouts/Reading.astro';
+import ProfilePhoto from '../../components/ProfilePhoto.astro';
+const { t, roleLabel } = locale(Astro.url);
+interface Props { entry: import('astro:content').CollectionEntry<'people'>; }
+const {entry} = Astro.props, d = entry.data;
+const {Content} = await render(entry);
+---
+<Reading title={d.name} section={t('People', '成员')} path="people/" meta={roleLabel(d.role)} example={d.example}><ProfilePhoto person={entry}/><Content/><h2>{t('Research interests', '研究兴趣')}</h2><p>{d.interests.join(' · ')}</p>
+{d.links.length>0 && <div class="resource-links">{d.links.map(l=><a href={l.url}>{l.label}</a>)}</div>}</Reading>
