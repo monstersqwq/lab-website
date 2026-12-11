@@ -86,29 +86,3 @@ links:
   - label: "Code"
     url: "https://example.org/code"
 ```
-
-## 部署到 GitHub Pages
-
-1. 选择目标仓库。免费方案可使用公开仓库。将源代码、`package-lock.json` 和 `.github/workflows/pages.yml` 纳入版本控制。`dist/` 与 `node_modules/` 由构建生成。
-2. 在仓库 **Settings → Pages → Build and deployment → Source** 中选择 **GitHub Actions**。
-3. 确认可以发布后，把代码推送到 `main`。工作流使用 Node.js 24，执行 `npm ci`、生产构建和链接检查，通过后将 `dist/` 部署到 Pages。
-4. 后续合并到 `main` 会再次发布。手动发布可在 **Actions → Deploy research site → Run workflow** 中发起。部署地址可在工作流的 `github-pages` environment 中查看。
-
-工作流读取 Pages 返回的 origin 和 base path，自动适配 `https://OWNER.github.io/REPO/`、用户或组织主页及自定义域名。若需覆盖自动配置，可在 **Settings → Secrets and variables → Actions → Variables** 中设置：
-
-| 变量 | 作用 | 示例 |
-| --- | --- | --- |
-| `SITE_URL` | 只填协议和域名 | `https://lab.example.edu` |
-| `BASE_PATH` | 站点挂载路径，根目录填 `/` | `/research-group` |
-
-使用自定义域名时，还需在 GitHub Pages 设置中绑定域名并配置 DNS。本地未设置变量时默认在根路径运行；手动构建也可由 `GITHUB_REPOSITORY=owner/repo` 推断地址。在 PowerShell 中模拟项目子路径：
-
-```powershell
-$env:SITE_URL = 'https://example.github.io'
-$env:BASE_PATH = '/research-group'
-npm run build
-npm run check:links
-npm run preview
-```
-
-本次预览请打开终端显示的本地地址并访问 `/research-group/`。新终端默认恢复本地根路径。进一步配置可参阅 [Astro 的 Pages 部署文档](https://docs.astro.build/en/guides/deploy/github/) 和 [GitHub Pages 工作流说明](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)。
