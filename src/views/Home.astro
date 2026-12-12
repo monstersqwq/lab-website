@@ -18,7 +18,7 @@ const selected = publications.filter(paper => paper.data.selected);
     <section class="hero">
       <div class="hero-copy">
         <div class="eyebrow kicker"><i></i>{site.descriptor}</div>
-        <h1>{site.headline}<br/><em>{site.emphasis}</em></h1>
+        <h1>{site.headline}<br/>{site.emphasis}</h1>
         <p>{site.description}</p>
         <div class="hero-links">
           <a class="button" href={href('research/')}>{t('Explore research', '探索研究')}</a>
