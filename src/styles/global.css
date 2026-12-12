@@ -47,7 +47,6 @@ a[aria-current] { text-decoration: underline; text-decoration-thickness: 1px; te
 .kicker i { width: 30px; height: 1px; background: currentColor; }
 .hero h1, .intro h1, .reading h1, h2, h3 { font-family: var(--serif); font-weight: 400; }
 .hero h1 { font-size: clamp(3.6rem, 6.15vw, 5.65rem); line-height: 1.01; letter-spacing: -.035em; margin: 23px 0 20px; }
-.hero h1 em { color: var(--accent); font-weight: 400; }
 .hero-copy > p { text-wrap: pretty; }
 .hero-copy > p, .intro p, .reading-head > p, .feature-post p { font-size: clamp(1.02rem,1.25vw,1.2rem); line-height: 1.55; color: #524f55; max-width: 42ch; }
 .button { display: inline-flex; align-items: center; justify-content: center; border-radius: 6px; padding: 13px 23px; color: white; background: var(--accent); transition: background .16s ease; }
