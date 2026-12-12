@@ -1,8 +1,19 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import { locale, slugOf, languageOf, assetHref } from '../lib/locale';
-const {t,statusLabel} = locale(Astro.url);
 interface Props { paper: CollectionEntry<'publications'>; }
+const { t, statusLabel } = locale(Astro.url);
 const { paper } = Astro.props;
+const { year, status, title, example, authors, venue, links } = paper.data;
+const prefix = languageOf(paper.id) === 'zh' ? 'zh/' : '';
+const url = assetHref(prefix + 'publications/' + slugOf(paper.id) + '/');
 ---
-<article class="paper"><div class="paper-year">{paper.data.year}</div><div><div class="eyebrow">{statusLabel(paper.data.status)}{paper.data.example && t(' / Example',' / 示例')}</div><h3><a href={assetHref((languageOf(paper.id) === 'zh' ? 'zh/' : '') + 'publications/' + slugOf(paper.id) + '/')}>{paper.data.title}</a></h3><p>{paper.data.authors.join(', ')} · {paper.data.venue}</p></div></article>
+<article class="paper">
+  <div class="paper-year">{year}</div>
+  <div>
+    <h3><a href={url}>{title}</a></h3>
+    <p>{authors.join(', ')} · {venue}</p>
+    {links.length > 0 && <div class="resource-links">{links.map(link => <a href={link.url}>{link.label}</a>)}</div>}
+  </div>
+  <div class="note-category">{statusLabel(status)}{example && t(' · Example', ' · 示例')}</div>
+</article>

@@ -21,7 +21,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 {hasTranslation && <link rel="alternate" hreflang={langTag[other]} href={new URL(alternate, canonical)}/>}
 <meta property="og:title" content={label}/><meta property="og:description" content={description}/><meta property="og:type" content={article ? 'article' : 'website'}/><meta property="og:url" content={canonical}/>
 {image && <meta property="og:image" content={new URL(image, canonical)}/>}
-<link rel="icon" type="image/png" href={assetHref(site.logo)}/><meta name="theme-color" content="#faf9f6"/>
+<link rel="icon" type="image/png" href={assetHref(site.logo)}/><meta name="theme-color" content="#fcfbf8"/>
 </head><body id="top"><a class="skip" href="#main">{t('Skip to content', '跳至正文')}</a>
 <header class="header"><div class="wrap navrow"><Brand/><nav aria-label={t('Main navigation','主导航')} class="desktop-nav">
 {site.nav.map(([name,path]) => <a href={href(path)} aria-current={active(path) ? 'location' : undefined}>{name}</a>)}</nav>
@@ -33,6 +33,20 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 <footer><div class="wrap"><div class="footer-grid"><div><Brand/><p>{site.descriptor}</p></div>
 <div><h2>{t('Explore','浏览')}</h2>{site.nav.slice(0,3).map(([name,path]) => <a href={href(path)}>{name}</a>)}</div>
 <div><h2>{t('Group','研究组')}</h2>{site.nav.slice(3).map(([name,path]) => <a href={href(path)}>{name}</a>)}<a href={href('about/#contact')}>{t('Contact','联系方式')}</a></div>
-<div><h2>{t('Resources','资源')}</h2>{site.resources.map(r => <a href={r.url}>{r.label}</a>)}</div></div>
+<div><h2>{t('Resources','资源')}</h2><a href={site.github}>GitHub</a>{site.resources.map(r => <a href={r.url}>{r.label}</a>)}</div></div>
 <div class="footer-bottom"><span>{site.name} {site.example && t('· Demonstration site', '· 演示网站')}</span><a href="#top">{t('Back to top','回到顶部')}</a></div></div></footer>
+<script>
+  const menu = document.querySelector<HTMLDetailsElement>('.mobile-nav');
+  if (menu) {
+    document.addEventListener('click', event => {
+      if (menu.open && event.target instanceof Node && !menu.contains(event.target)) menu.open = false;
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && menu.open) {
+        menu.open = false;
+        menu.querySelector('summary')?.focus();
+      }
+    });
+  }
+</script>
 </body></html>

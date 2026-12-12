@@ -1,22 +1,59 @@
 ---
-import { locale } from '../lib/locale';
+import { locale, slugOf } from '../lib/locale';
 import { projects, posts, papers } from '../lib/site';
 import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import SectionTitle from '../components/SectionTitle.astro';
 import Card from '../components/Card.astro';
 import Paper from '../components/Paper.astro';
-import field from '../assets/field.webp';
-const { site, href, t, language } = locale(Astro.url);
-const [work,notes,publications] = await Promise.all([projects(language), posts(language), papers(language)]);
+import artwork from '../assets/reasoning.webp';
+
+const { site, href, t, language, dateLabel } = locale(Astro.url);
+const [work, notes, publications] = await Promise.all([projects(language), posts(language), papers(language)]);
+const featured = work.filter(project => project.data.featured);
+const selected = publications.filter(paper => paper.data.selected);
 ---
-<Layout image={field.src}><div class="wrap">
-<section class="hero"><div class="hero-copy">
-<div class="eyebrow kicker"><i></i>{site.descriptor}</div>
-<h1>{site.headline}<br/><em>{site.emphasis}</em></h1><p>{site.description}</p>
-<a class="button" href={href('research/')}>{t('Explore research', '探索研究')}</a></div>
-<figure class="hero-art"><Image src={field} alt={t('A three-dimensional violet trefoil drawn from a continuous mesh of fine lines.', '由细密网格勾勒的紫色立体三叶结。')} widths={[480,768,1080,1280]} sizes="(max-width: 760px) 94vw, 51vw" width={1080} loading="eager" fetchpriority="high"/><figcaption>{t('Geometric study', '几何习作')} <span>{t('Trefoil surface', '三叶结曲面')}</span></figcaption></figure></section>
-<section class="section"><SectionTitle title={t('Featured research', '精选研究')} url={href('research/')} link={t('All research', '全部研究')}/><div class="cards">{work.filter(p=>p.data.featured).map(entry=><Card {entry}/>)}</div></section>
-<section class="section"><SectionTitle title={t('Latest from the blog', '近期文章')} url={href('blog/')} link={t('All posts', '全部文章')}/><div class="cards">{notes.slice(0,3).map(entry=><Card {entry}/>)}</div></section>
-<section class="section"><SectionTitle title={t('Selected publications', '精选论文')} url={href('publications/')} link={t('All publications', '全部论文')}/>{publications.filter(p=>p.data.selected).map(paper=><Paper {paper}/>)}</section>
-</div></Layout>
+<Layout image={artwork.src}>
+  <div class="wrap">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow kicker"><i></i>{site.descriptor}</div>
+        <h1>{site.headline}<br/><em>{site.emphasis}</em></h1>
+        <p>{site.description}</p>
+        <div class="hero-links">
+          <a class="button" href={href('research/')}>{t('Explore research', '探索研究')}</a>
+          <a class="text-link" href={site.github}>{t('View on GitHub', '访问 GitHub')}</a>
+        </div>
+      </div>
+      <Image class="hero-art" src={artwork} alt="" widths={[480,720,960,1280]}
+        sizes="(max-width: 760px) 90vw, (max-width: 1440px) 47vw, 680px"
+        width={1280} quality={90} loading="eager" fetchpriority="high"/>
+    </section>
+
+    {featured.length > 0 && <section class="section">
+      <SectionTitle title={t('Featured research', '精选研究')} url={href('research/')} link={t('All research', '全部研究')}/>
+      <div class="cards">{featured.map(entry => <Card {entry}/>)}</div>
+    </section>}
+
+    {notes.length > 0 && <section class="section compact-section">
+      <SectionTitle title={t('Latest writing', '近期文章')} url={href('blog/')} link={t('All posts', '全部文章')}/>
+      <div class="notes-list">
+        {notes.slice(0, 3).map(({id, data}) =>
+          <a class="note-row" href={href('blog/' + slugOf(id) + '/')}>
+            <time datetime={data.date.toISOString()}>{dateLabel(data.date)}</time>
+            <div>
+              <h3>{data.title}</h3>
+              <p>{data.summary}</p>
+            </div>
+            <span class="note-category">{data.category}{data.example && t(' · Example', ' · 示例')}</span>
+          </a>
+        )}
+      </div>
+    </section>}
+
+    {selected.length > 0 && <section class="section compact-section">
+      <SectionTitle title={t('Selected publications', '精选论文')} url={href('publications/')} link={t('All publications', '全部论文')}/>
+      {selected.map(paper => <Paper {paper}/>)}
+    </section>}
+  </div>
+</Layout>

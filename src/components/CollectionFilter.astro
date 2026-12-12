@@ -1,0 +1,64 @@
+---
+import { locale } from '../lib/locale';
+
+interface Props {
+  placeholder: string;
+  filters: { key: string; label: string; options: string[] }[];
+}
+const { placeholder, filters } = Astro.props;
+const { t } = locale(Astro.url);
+---
+<form class="filters" role="search" hidden>
+  <label class="query">
+    <span class="visually-hidden">{placeholder}</span>
+    <input name="q" type="search" placeholder={placeholder} autocomplete="off" />
+  </label>
+  {filters.map(({key, label, options}) =>
+    <select name={key} aria-label={label}>
+      <option value="">{label}</option>
+      {[...new Set(options)].sort().map(value => <option>{value}</option>)}
+    </select>
+  )}
+  <button type="reset" hidden>{t('Clear filters', '清除筛选')}</button>
+</form>
+<p class="filter-result" role="status"></p>
+<script>
+  const form = document.querySelector<HTMLFormElement>('form.filters');
+  if (form) {
+    const query = form.querySelector<HTMLInputElement>('input')!;
+    const reset = form.querySelector('button')!;
+    const selects = [...form.querySelectorAll('select')];
+    const result = document.querySelector<HTMLElement>('.filter-result')!;
+    const rows = [...document.querySelectorAll<HTMLElement>('[data-search]')].map(element => ({
+      element,
+      text: element.dataset.search!.toLowerCase(),
+      fields: JSON.parse(element.dataset.fields!) as Record<string, string[]>
+    }));
+    const zh = document.documentElement.lang === 'zh-CN';
+    function filter() {
+      const value = query.value.trim().toLowerCase();
+      const active = value.length > 0 || selects.some(select => select.value);
+      let count = 0;
+      for (const row of rows) {
+        const matches = selects.every(select => !select.value || row.fields[select.name].includes(select.value));
+        row.element.hidden = !matches || !row.text.includes(value);
+        if (!row.element.hidden) count++;
+      }
+      reset.hidden = !active;
+      result.textContent = '';
+      if (active && count === 0) {
+        result.textContent = zh ? '没有匹配的内容，请尝试其他关键词或清除筛选。' : 'No results. Try another keyword or clear the filters.';
+      } else if (active) {
+        result.textContent = zh ? '找到 ' + count + ' 条结果' : count + (count === 1 ? ' result' : ' results');
+      }
+    }
+    form.hidden = false;
+    form.addEventListener('input', filter);
+    form.addEventListener('submit', event => event.preventDefault());
+    form.addEventListener('reset', () => {
+      query.focus();
+      queueMicrotask(filter);
+    });
+    filter();
+  }
+</script>

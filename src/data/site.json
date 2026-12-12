@@ -1,12 +1,13 @@
 {
   "name": "PILLAR Group",
   "logo": "pillar-group.png",
-  "descriptor": "Research Group",
+  "descriptor": "Peking University",
+  "github": "https://github.com/PKU-PILLAR-Group",
   "example": true,
-  "headline": "Understanding",
-  "emphasis": "intelligence.",
-  "description": "An example research group exploring how learning systems represent information, form concepts, and make decisions.",
-  "about": "This preview of the PILLAR Group website explores representation, learning dynamics, and evaluation through sample content. The projects, profiles, and publications shown here are examples.",
+  "headline": "How do language",
+  "emphasis": "models reason?",
+  "description": "PILLAR Group studies how large language models reason and how we can understand the steps behind their answers.",
+  "about": "PILLAR Group is the Interpretable LLM and Reasoning Group at Peking University. We study how language models arrive at answers and what their explanations reveal about that process.",
   "contactEmail": "",
   "nav": [
     [

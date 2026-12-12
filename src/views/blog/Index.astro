@@ -4,35 +4,42 @@ import { posts } from '../../lib/site';
 import Layout from '../../layouts/Layout.astro';
 import Intro from '../../components/Intro.astro';
 import Card from '../../components/Card.astro';
+import CollectionFilter from '../../components/CollectionFilter.astro';
 import { Image } from 'astro:assets';
+
 const { href, t, language, dateLabel } = locale(Astro.url);
-const entries = await posts(language), featured = entries.find(p=>p.data.featured);
+const entries = await posts(language);
+const featured = entries.find(post => post.data.featured);
+const title = t('Blog', '博客');
+const summary = t('Research notes, methods, and questions from the group.', '研究组的读书笔记、研究方法与开放问题。');
 ---
-<Layout title={t('Blog', '博客')}><div class="wrap"><Intro title={t('Blog', '博客')} summary={t('Research notes, methods, and questions from the group.', '研究组的读书笔记、研究方法与开放问题。')}/>
-{featured && <a class="feature-post" href={href('blog/'+slugOf(featured.id)+'/')}><Image src={featured.data.cover} alt={featured.data.alt} width={680}/><div><div class="eyebrow kicker"><i></i>{t('Featured article', '精选文章')} {featured.data.example && t('/ Example', '/ 示例')}</div><h2>{featured.data.title}</h2><p>{featured.data.summary}</p><span class="byline">{dateLabel(featured.data.date)} · {featured.data.authors.join(', ')}</span></div></a>}
-<section class="section"><h2>{t('All posts', '全部文章')}</h2><div class="filters" hidden><label>{t('Category', '分类')}<select id="category"><option value="">{t('All categories', '全部分类')}</option>{[...new Set(entries.map(p=>p.data.category))].sort().map(c=><option>{c}</option>)}</select></label><label>{t('Tag', '标签')}<select id="tag"><option value="">{t('All tags', '全部标签')}</option>{[...new Set(entries.flatMap(p=>p.data.tags))].sort().map(t=><option>{t}</option>)}</select></label></div>
-<div class="cards">{entries.map(entry=><div data-category={entry.data.category} data-tags={JSON.stringify(entry.data.tags)}><Card {entry}/></div>)}</div><p class="filter-result" role="status"></p></section></div></Layout>
-<script>
-const filters = document.querySelector<HTMLElement>('.filters');
-if (filters) {
-  const category = filters.querySelector<HTMLSelectElement>('#category')!;
-  const tag = filters.querySelector<HTMLSelectElement>('#tag')!;
-  const rows = document.querySelectorAll<HTMLElement>('[data-category]');
-  const result = document.querySelector<HTMLElement>('.filter-result')!;
-  function filter() {
-    let count = 0;
-    for (const row of rows) {
-      const tags: string[] = JSON.parse(row.dataset.tags!);
-      row.hidden = Boolean((category.value && row.dataset.category !== category.value) || (tag.value && !tags.includes(tag.value)));
-      if (!row.hidden) count++;
-    }
-    const message = document.documentElement.lang === 'zh-CN'
-      ? '找到 ' + count + ' 篇文章'
-      : count + (count === 1 ? ' matching post' : ' matching posts');
-    result.textContent = category.value || tag.value ? message : '';
-  }
-  filters.hidden = false;
-  filters.addEventListener('change', filter);
-  filter();
-}
-</script>
+<Layout {title} description={summary}>
+  <div class="wrap">
+    <Intro {title} {summary}/>
+    {featured && <a class="feature-post" href={href('blog/' + slugOf(featured.id) + '/')}>
+      <Image src={featured.data.cover} alt={featured.data.alt} width={680} loading="eager"/>
+      <div>
+        <div class="eyebrow kicker"><i></i>{t('Featured article', '精选文章')}{featured.data.example && t(' / Example', ' / 示例')}</div>
+        <h2>{featured.data.title}</h2>
+        <p>{featured.data.summary}</p>
+        <span class="byline">{dateLabel(featured.data.date)} · {featured.data.authors.join(', ')}</span>
+      </div>
+    </a>}
+    <section class="section" id="posts">
+      <h2>{t('All posts', '全部文章')}</h2>
+      <CollectionFilter placeholder={t('Search posts, authors, or tags', '搜索文章、作者或标签')} filters={[
+        {key: 'category', label: t('All categories', '全部分类'), options: entries.map(post => post.data.category)},
+        {key: 'tag', label: t('All tags', '全部标签'), options: entries.flatMap(post => post.data.tags)}
+      ]}/>
+      <div class="cards">
+        {entries.map(entry => {
+          const {title, summary, authors, category, tags} = entry.data;
+          return <div data-search={[title, summary, ...authors, category, ...tags].join(' ')}
+            data-fields={JSON.stringify({category: [category], tag: tags})}>
+            <Card {entry}/>
+          </div>;
+        })}
+      </div>
+    </section>
+  </div>
+</Layout>

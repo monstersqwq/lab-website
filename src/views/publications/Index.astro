@@ -1,9 +1,31 @@
 ---
-import { locale } from '../../lib/locale';
-import { papers } from '../../lib/site';
 import Layout from '../../layouts/Layout.astro';
 import Intro from '../../components/Intro.astro';
 import Paper from '../../components/Paper.astro';
-const { t, language } = locale(Astro.url);
+import CollectionFilter from '../../components/CollectionFilter.astro';
+import { papers } from '../../lib/site';
+import { locale } from '../../lib/locale';
+
+const { t, language, statusLabel } = locale(Astro.url);
+const entries = await papers(language);
+const title = t('Publications', '论文');
+const summary = t('Papers and preprints, with their associated code and materials.', '浏览论文与预印本，以及相关代码和补充材料。');
 ---
-<Layout title={t('Publications', '论文')}><div class="wrap"><Intro title={t('Publications', '论文')} summary={t('Papers and preprints, with their associated code and materials.', '浏览论文与预印本，以及相关代码和补充材料。')}/><div class="section paper-list">{(await papers(language)).map(paper=><Paper {paper}/>)}</div></div></Layout>
+<Layout {title} description={summary}>
+  <div class="wrap">
+    <Intro {title} {summary}/>
+    <div class="section paper-list">
+      <CollectionFilter placeholder={t('Search titles, authors, or venues', '搜索标题、作者或发表刊物')} filters={[
+        {key: 'year', label: t('All years', '全部年份'), options: entries.map(p => String(p.data.year))},
+        {key: 'status', label: t('All statuses', '全部状态'), options: entries.map(p => statusLabel(p.data.status))}
+      ]}/>
+      {entries.map(paper => {
+        const {title, authors, venue, year, status} = paper.data;
+        return <div data-search={[title, ...authors, venue, year].join(' ')}
+          data-fields={JSON.stringify({year: [String(year)], status: [statusLabel(status)]})}>
+          <Paper {paper}/>
+        </div>;
+      })}
+    </div>
+  </div>
+</Layout>
